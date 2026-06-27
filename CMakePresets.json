@@ -1,0 +1,58 @@
+{
+	"version": 6,
+	"cmakeMinimumRequired": {
+		"major": 3,
+		"minor": 25,
+		"patch": 0
+	},
+	"configurePresets": [
+		{
+			"name":        "psx-debug",
+			"displayName": "Debug build",
+			"description": "Build the project with no optimization and assertions enabled.",
+			"generator":   "Ninja",
+			"binaryDir":   "${sourceDir}/build/${presetName}",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"TARGET_PLATFORM": "PSX",
+				"CMAKE_TOOLCHAIN_FILE": "cmake/toolchain.cmake"
+			}
+		},
+		{
+			"name":        "psx-release",
+			"displayName": "Release build",
+			"description": "Build the project with performance optimization and assertions stripped.",
+			"generator":   "Ninja",
+			"binaryDir":   "${sourceDir}/build/${presetName}",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"TARGET_PLATFORM": "PSX",
+				"CMAKE_TOOLCHAIN_FILE": "cmake/toolchain.cmake"
+			}
+		},
+		{
+			"name":        "psx-min-size-release",
+			"displayName": "Minimum size release build",
+			"description": "Build the project with size optimization and assertions stripped.",
+			"generator":   "Ninja",
+			"binaryDir":   "${sourceDir}/build/${presetName}",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "MinSizeRel",
+				"TARGET_PLATFORM": "PSX",
+				"CMAKE_TOOLCHAIN_FILE": "cmake/toolchain.cmake"
+			}
+		},
+		{
+			"name": "pc-debug",
+			"displayName": "PC Debug",
+			"description": "Debug build for PC",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/${presetName}",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"TARGET_PLATFORM": "PC",
+		        "CMAKE_TOOLCHAIN_FILE": ""
+			}
+		}
+	]
+}
